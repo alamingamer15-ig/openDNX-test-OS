@@ -13,7 +13,7 @@ if [ ! -f "$BUSYBOX" ] || [ ! -x "$BUSYBOX" ]; then
     exit 1
 fi
 
-for tool in cpio gzip; do
+for tool in cpio gzip install ln; do
     command -v "$tool" >/dev/null 2>&1 || {
         echo "error: required tool not found: $tool" >&2
         exit 1
@@ -23,7 +23,9 @@ done
 mkdir -p "$ROOTFS/bin" "$ROOTFS/dev" "$ROOTFS/proc" "$ROOTFS/sys" "$ROOTFS/tmp" "$BUILD_DIR"
 install -m 0755 "$BUSYBOX" "$ROOTFS/bin/busybox"
 
-# /init is executed by the kernel, so it must be executable.
+# The kernel executes /init through its #!/bin/sh interpreter.
+ln -sf busybox "$ROOTFS/bin/sh"
+
 chmod 0755 "$ROOTFS/init"
 
 (
