@@ -1,0 +1,26 @@
+#!/bin/sh
+
+# openDNX test OS: first userspace process (PID 1).
+
+PATH=/bin:/sbin
+export PATH
+
+echo "[init] openDNX test OS userspace starting"
+
+# These mounts are best-effort until the kernel implements each filesystem.
+if [ -x /bin/busybox ]; then
+    /bin/busybox mount -t devtmpfs devtmpfs /dev 2>/dev/null || :
+    /bin/busybox mount -t proc proc /proc 2>/dev/null || :
+    /bin/busybox mount -t sysfs sysfs /sys 2>/dev/null || :
+
+    echo "[init] starting maintenance shell"
+    exec /bin/busybox sh
+fi
+
+echo "[init] ERROR: /bin/busybox is missing"
+echo "[init] rebuild with BUSYBOX=/path/to/static/busybox"
+
+# PID 1 must not simply exit; remain alive while reporting the problem.
+while :; do
+    /bin/busybox sleep 3600 2>/dev/null || :
+done
