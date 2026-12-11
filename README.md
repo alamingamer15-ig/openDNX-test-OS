@@ -36,7 +36,7 @@ Requirements:
 Run:
 
 ```sh
-BUSYBOX=/path/to/static/busybox ./scripts/build-initramfs.sh
+BUSYBOX=/path/to/static/busybox sh ./scripts/build-initramfs.sh
 ```
 
 The output is:
